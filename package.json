@@ -1,19 +1,35 @@
 {
-  "name": "dvop-fronta-2025",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "description": "",
-  "dependencies": {
-    "express": "^4.21.2"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.9"
-  }
+	"name": "dvop-fronta-2025",
+	"version": "1.0.0",
+	"main": "dist/main.js",
+	"scripts": {
+		"build": "tsc ",
+		"start": "node",
+		"dev": "concurrently \"npm:build:watch\" \"npm:serve\"",
+		"build:watch": "tsc --watch",
+		"serve": "nodemon"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OndrejDudacek/DVOP-Fronta-2025.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"bugs": {
+		"url": "https://github.com/OndrejDudacek/DVOP-Fronta-2025/issues"
+	},
+	"homepage": "https://github.com/OndrejDudacek/DVOP-Fronta-2025#readme",
+	"description": "",
+	"dependencies": {
+		"express": "^4.21.2"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.0",
+		"concurrently": "^9.1.2",
+		"nodemon": "^3.1.9",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.7.2"
+	}
 }
