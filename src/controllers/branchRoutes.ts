@@ -1,11 +1,11 @@
 import express = require("express");
-import { Order, OrderState, orders } from "../data";
+import { Branch, branches } from "../data";
 
 const router = express.Router();
 
 router.get("/", (req: express.Request, res: express.Response) => {
 	try {
-		res.status(200).json(orders);
+		res.status(200).json(branches);
 	} catch (error) {
 		res.status(500).send(error);
 	}
