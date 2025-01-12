@@ -7,14 +7,14 @@ export enum OrderState {
 export interface Order {
 	id: number;
 	number: number;
-  description?: string;
-  state: OrderState;
-  branchId: number
+	description?: string;
+	state: OrderState;
+	branchId: number;
 }
 
 export interface Branch {
-  id: number;
-  address: string;
+	id: number;
+	address: string;
 }
 
 export let orders: Order[];

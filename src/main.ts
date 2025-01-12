@@ -1,5 +1,5 @@
-import express = require("express");
-import path = require("path");
+import express from "express";
+import path from "path";
 import branchRoutes from "./controllers/branchRoutes";
 import orderRoutes from "./controllers/orderRoutes";
 

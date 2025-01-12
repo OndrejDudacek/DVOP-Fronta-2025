@@ -14,5 +14,14 @@
 			<li>order</li>
 		</ol>
 		<button>Add order</button>
+
+		<script>
+			fetch("/api/v1/order")
+				.then((response) => response.json())
+				.then((data) => {
+					console.log(data.message);
+					console.log(data.data);
+				});
+		</script>
 	</body>
 </html>
