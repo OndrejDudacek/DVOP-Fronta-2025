@@ -1,11 +1,14 @@
 import express from "express";
 import path from "path";
+import cors from "cors";
 import branchRoutes from "./controllers/branchRoutes";
 import orderRoutes from "./controllers/orderRoutes";
 
 const app: express.Express = express();
 const PORT = 3000;
 const apiPath = "/api/v1/";
+
+app.use(cors());
 
 app.use(express.static(path.join(__dirname, "../frontend/client")));
 app.get("/", (req: express.Request, res: express.Response) => {

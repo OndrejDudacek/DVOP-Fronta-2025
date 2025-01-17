@@ -17,5 +17,5 @@ export interface Branch {
 	address: string;
 }
 
-export let orders: Order[];
-export let branches: Branch[];
+export let orders: Order[] = [];
+export let branches: Branch[] = [];

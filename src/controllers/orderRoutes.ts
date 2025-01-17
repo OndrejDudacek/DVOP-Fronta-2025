@@ -22,7 +22,7 @@ router.get("/:id", (req: express.Request, res: express.Response) => {
 	const order = findById<Order>(id, orders);
 
 	if (order) res.status(200).json({ message: "Order found", data: order });
-  res.status(404).json({ message: "Order not found" });
+	else res.status(404).json({ message: "Order not found" });
 });
 
 export default router;
