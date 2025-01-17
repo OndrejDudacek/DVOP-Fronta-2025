@@ -9,6 +9,7 @@ const PORT = 3000;
 const apiPath = "/api/v1/";
 
 app.use(cors());
+app.use(express.json());
 
 app.use(express.static(path.join(__dirname, "../frontend/client")));
 app.get("/", (req: express.Request, res: express.Response) => {
