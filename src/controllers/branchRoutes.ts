@@ -1,6 +1,7 @@
 import express from "express";
 import findById from "../middleware/findById";
-import { Branch, branches } from "../data";
+import findByBranchId from "../middleware/findByBranchId";
+import { Branch, branches, Order } from "../data";
 
 const router = express.Router();
 
@@ -23,6 +24,24 @@ router.get("/:id", (req: express.Request, res: express.Response) => {
 
 	if (branch) res.status(200).json({ message: "Branch found", data: branch });
 	else res.status(404).json({ message: "Branch not found" });
+});
+
+router.get("/:id/order", (req: express.Request, res: express.Response) => {
+	try {
+		parseInt(req.params.id);
+	} catch {
+		res.status(400).json({ message: "Id is not a number" });
+	}
+
+	const id = parseInt(req.params.id);
+	const ordersInBranch: Order[] = findByBranchId(id);
+
+	if (ordersInBranch)
+		res.status(200).json({
+			message: `Orders for branch ${id} found`,
+			orders: ordersInBranch,
+		});
+	else res.status(404).json({ message: `Orders for branch ${id} not found` });
 });
 
 router.post("/", (req: express.Request, res: express.Response) => {
