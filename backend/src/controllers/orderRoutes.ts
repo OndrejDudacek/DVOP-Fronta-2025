@@ -5,7 +5,7 @@ import findById from "../middleware/findById";
 const router = express.Router();
 
 /**
- * GET /orders
+ * GET /order
  * Retrieves all orders.
  * Responds with a JSON object containing a message and the list of all orders.
  */
@@ -18,7 +18,7 @@ router.get("/", (req, res) => {
 });
 
 /**
- * GET /orders/:id
+ * GET /order/:id
  * Retrieves an order by its ID.
  * Responds with a JSON object containing a message and the order data if found,
  * or an error message if the order is not found or the ID is invalid.
@@ -41,7 +41,7 @@ router.get("/:id", (req, res) => {
 });
 
 /**
- * POST /orders
+ * POST /order
  * Creates a new order.
  * Expects a JSON body with the following properties:
  * - number: The order number (required, must be a number).
@@ -87,7 +87,7 @@ router.post("/", (req, res) => {
 });
 
 /**
- * PATCH /orders/:id
+ * PATCH /order/:id
  * Updates an order by its ID.
  * Expects a JSON body with the following properties:
  * - number: The order number (must be a number).

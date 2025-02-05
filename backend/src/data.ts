@@ -46,4 +46,9 @@ export let orders: Order[] = [];
  * Array to store branches.
  * @type {Branch[]}
  */
-export let branches: Branch[] = [];
+export let branches: Branch[] = [
+	{
+		id: 1738770112482,
+		address: "brno",
+	},
+];

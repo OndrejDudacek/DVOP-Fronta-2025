@@ -6,7 +6,7 @@ import { Branch, branches, Order } from "../data";
 const router = express.Router();
 
 /**
- * GET /branches
+ * GET /branch
  * Retrieves all branches.
  * Responds with a JSON object containing a message and the list of all branches.
  */
@@ -19,7 +19,7 @@ router.get("/", (req, res) => {
 });
 
 /**
- * GET /branches/:id
+ * GET /branch/:id
  * Retrieves a branch by its ID.
  * Responds with a JSON object containing a message and the branch data if found,
  * or an error message if the branch is not found or the ID is invalid.
@@ -42,7 +42,7 @@ router.get("/:id", (req, res) => {
 });
 
 /**
- * GET /branches/:id/order
+ * GET /branch/:id/order
  * Retrieves orders for a specific branch by its ID.
  * Responds with a JSON object containing a message and the list of orders for the branch if found,
  * or an error message if the branch is not found or the ID is invalid.
@@ -68,7 +68,7 @@ router.get("/:id/order", (req, res) => {
 });
 
 /**
- * POST /branches
+ * POST /branch
  * Creates a new branch.
  * Expects a JSON body with the following properties:
  * - address: The address of the branch (required).
@@ -96,7 +96,7 @@ router.post("/", (req, res) => {
 });
 
 /**
- * PATCH /branches/:id
+ * PATCH /branch/:id
  * Updates a branch by its ID.
  * Expects a JSON body with the following properties (all optional):
  * - address: The address of the branch.
@@ -132,7 +132,7 @@ router.patch("/:id", (req, res) => {
 });
 
 /**
- * DELETE /branches/:id
+ * DELETE /branch/:id
  * Deletes a branch by its ID.
  * Responds with a JSON object containing a message indicating whether the branch was successfully deleted,
  * or an error message if the branch is not found or the ID is invalid.
