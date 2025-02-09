@@ -3,20 +3,43 @@
 		<h2>{{ order.number }}</h2>
 		<p>{{ orderDescription }}</p>
 		<strong>{{ orderState }}</strong>
+		<section>
+			<Button @click="editOrder()">Edit</Button>
+			<Button @click="deleteOrder()">Delete</Button>
+		</section>
 	</li>
 </template>
 
 <script lang="ts">
-enum OrderState {
-	InProgress,
-	ReadyForPickUp,
-	Completed,
-}
+import Button from "./Button.vue";
+import { OrderState, apiUrl } from "@/App.vue";
+import type { OrderDTO } from "@/App.vue";
 
 export default {
 	name: "Order",
 	props: {
-		order: Object,
+		order: {
+			type: Object as () => OrderDTO,
+			required: true,
+		},
+	},
+	methods: {
+		setBackgroundColor() {
+			const element = this.$el as HTMLElement;
+			if (element.classList.contains("InProgress")) {
+				element.style.backgroundColor = "#ffc0007a";
+			} else if (element.classList.contains("ReadyForPickUp")) {
+				element.style.backgroundColor = "#0000ff7a";
+			} else if (element.classList.contains("Completed")) {
+				element.style.backgroundColor = "#00ff137a";
+			}
+		},
+		editOrder() {
+			this.$emit("edit");
+		},
+		deleteOrder() {
+			this.$emit("delete");
+		},
 	},
 	computed: {
 		orderState(): string {
@@ -26,26 +49,39 @@ export default {
 		orderDescription(): string {
 			if (!this.order || !this.order.description) return "–";
 			return this.order.description;
-		}
+		},
+	},
+	mounted() {
+		this.setBackgroundColor();
+	},
+	components: {
+		Button,
 	},
 };
 </script>
 
 <style scoped>
-  li {
-    display: flex;
-    justify-content: space-between;
-  }
+li {
+	display: grid;
+	grid-template-columns: 2fr 4fr 2fr 1fr;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2rem;
+	width: 100%;
+	height: 2rem;
+	padding: 0 2rem;
+	border-radius: 6px;
+}
 
-  .InProgess {
-    background-color: rgba(73, 73, 203, 0.4);
-  }
+p {
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
 
-  .ReadyForPickUp {
-    background-color: rgba(156, 130, 81, 0.4);
-  }
-
-  .Completed {
-    background-color: rgba(90, 162, 90, 0.4);
-  }
+section {
+	display: flex;
+	gap: 1rem;
+}
 </style>

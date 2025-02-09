@@ -40,7 +40,40 @@ export interface Branch {
  * Array to store orders.
  * @type {Order[]}
  */
-export let orders: Order[] = [];
+export let orders: Order[] = [
+	{
+		id: 1,
+		number: 1,
+		description:
+			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
+		state: 0,
+		branchId: 1738770112482,
+	},
+	{
+		id: 2,
+		number: 2,
+		description:
+			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
+		state: 1,
+		branchId: 1738770112482,
+	},
+	{
+		id: 3,
+		number: 3,
+		description:
+			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
+		state: 2,
+		branchId: 1738770112482,
+	},
+	{
+		id: 4,
+		number: 4,
+		description:
+			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
+		state: 0,
+		branchId: 1738770112482,
+	},
+];
 
 /**
  * Array to store branches.
