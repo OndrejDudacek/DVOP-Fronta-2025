@@ -42,7 +42,7 @@ h1 > u {
 button,
 input {
 	width: fit-content;
-	background-color: transparent;
+	background-color: rgba(255, 255, 255, 0.656);
 	padding: 0.2rem 0.3rem;
 	border: 0;
 	outline: 1px solid black;
@@ -62,4 +62,8 @@ ul {
 	flex-direction: column;
 	align-items: stretch;
 	gap: 1rem;
+}
+
+.fetched {
+	background-color: rgba(0, 255, 0, 0.384);
 }

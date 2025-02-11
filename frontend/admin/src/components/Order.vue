@@ -8,7 +8,7 @@
 			<option value="2">Completed</option>
 		</select>
 		<section>
-			<Button @click="deleteOrder()">Delete</Button>
+			<Button @click="deleteOrder()">Delete 🗑️</Button>
 		</section>
 	</li>
 </template>
@@ -89,5 +89,11 @@ p {
 section {
 	display: flex;
 	gap: 1rem;
+}
+
+select {
+	justify-self: end;
+	width: min-content;
+	cursor: pointer;
 }
 </style>

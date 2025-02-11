@@ -5,9 +5,12 @@
 		</h1>
 		<div>
 			<input type="text" v-model="branchId" />
-			<Button @click="fetchData">Fetch Data</Button>
+			<Button class="fetch" @click="fetchData">Fetch Data 📥</Button>
 		</div>
-		<Button @click="">&plus;</Button>
+		<div>
+			<Button @click="">&plus; </Button>
+			<Button @click="">&plus; 🏢</Button>
+		</div>
 	</header>
 
 	<main>
@@ -54,18 +57,30 @@ export default {
 	},
 	methods: {
 		async fetchData() {
-			const resBranch = await fetch(`${apiUrl}branch/${this.branchId}`);
-			const dataBranch = (await resBranch.json()).data;
-			this.branchAddress = dataBranch.address;
+			try {
+				const resBranch = await fetch(
+					`${apiUrl}branch/${this.branchId}`
+				);
+				const dataBranch = (await resBranch.json()).data;
+				this.branchAddress = dataBranch.address;
 
-			const resOrders = await fetch(
-				`${apiUrl}branch/${this.branchId}/order`
-			);
-			const dataOrders = (await resOrders.json()).orders;
-			if (!dataOrders) {
-				alert("No orders to load.");
+				const resOrders = await fetch(
+					`${apiUrl}branch/${this.branchId}/order`
+				);
+				const dataOrders = (await resOrders.json()).orders;
+				if (!dataOrders) {
+					alert("No orders to load.");
+				}
+				this.orders = dataOrders;
+
+				const fetchButton = document.querySelector("button.fetch");
+				fetchButton?.classList.add("fetched");
+				setTimeout(() => {
+					fetchButton?.classList.remove("fetched");
+				}, 1000);
+			} catch (error) {
+				console.log("Data couldn't be fetched:" + error);
 			}
-			this.orders = dataOrders;
 		},
 
 		async deleteOrder(id: number) {
@@ -95,6 +110,9 @@ export default {
 				console.error("Error deleting order:", error);
 			}
 		},
+
+		async createOrder() {},
+		async createBranch() {},
 	},
 	components: {
 		Button,
