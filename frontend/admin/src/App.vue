@@ -17,19 +17,15 @@
 				:key="i"
 				:order="order"
 				@delete="deleteOrder(order.id)"
-				@edit="openDialog('edit', order)"
+				@edit="editOrder(order)"
 			/>
 		</ul>
 	</main>
-
-	<Dialog type="edit" :order="currentOrder" style="display: none"></Dialog>
-	<Dialog type="create" :order="currentOrder" style="display: none"></Dialog>
 </template>
 
 <script lang="ts">
 import Button from "@/components/Button.vue";
 import Order from "@/components/Order.vue";
-import Dialog from "./components/Dialog.vue";
 
 export enum OrderState {
 	InProgress,
@@ -60,14 +56,15 @@ export default {
 		async fetchData() {
 			const resBranch = await fetch(`${apiUrl}branch/${this.branchId}`);
 			const dataBranch = (await resBranch.json()).data;
-			console.log(dataBranch);
 			this.branchAddress = dataBranch.address;
 
 			const resOrders = await fetch(
 				`${apiUrl}branch/${this.branchId}/order`
 			);
 			const dataOrders = (await resOrders.json()).orders;
-			console.log(dataOrders);
+			if (!dataOrders) {
+				alert("No orders to load.");
+			}
 			this.orders = dataOrders;
 		},
 
@@ -83,20 +80,25 @@ export default {
 			}
 		},
 
-		openDialog(type: string, order: OrderDTO) {
-			this.currentOrder = order;
-			switch (type) {
-				case "edit":
-					break;
-				case "create":
-					break;
+		async editOrder(editOrder: OrderDTO) {
+			try {
+				const res = await fetch(`${apiUrl}order/${editOrder.id}`, {
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(editOrder),
+				});
+				if (!res.ok) throw new Error("Failed to update order");
+				this.fetchData();
+			} catch (error) {
+				console.error("Error deleting order:", error);
 			}
 		},
 	},
 	components: {
 		Button,
 		Order,
-		Dialog,
 	},
 };
 </script>

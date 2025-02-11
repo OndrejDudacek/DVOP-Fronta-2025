@@ -2,9 +2,12 @@
 	<li v-if="order" :class="orderState">
 		<h2>{{ order.number }}</h2>
 		<p>{{ orderDescription }}</p>
-		<strong>{{ orderState }}</strong>
+		<select name="orderState" v-model="order.state" @change="editOrder">
+			<option value="0">InProgress</option>
+			<option value="1">ReadyForPickUp</option>
+			<option value="2">Completed</option>
+		</select>
 		<section>
-			<Button @click="editOrder()">Edit</Button>
 			<Button @click="deleteOrder()">Delete</Button>
 		</section>
 	</li>
@@ -12,7 +15,7 @@
 
 <script lang="ts">
 import Button from "./Button.vue";
-import { OrderState, apiUrl } from "@/App.vue";
+import { OrderState } from "@/App.vue";
 import type { OrderDTO } from "@/App.vue";
 
 export default {
@@ -35,7 +38,7 @@ export default {
 			}
 		},
 		editOrder() {
-			this.$emit("edit");
+			this.$emit("edit", this.order);
 		},
 		deleteOrder() {
 			this.$emit("delete");
@@ -47,11 +50,14 @@ export default {
 			return OrderState[this.order.state];
 		},
 		orderDescription(): string {
-			if (!this.order || !this.order.description) return "–";
+			if (!this.order || !this.order.description) return "-";
 			return this.order.description;
 		},
 	},
 	mounted() {
+		this.setBackgroundColor();
+	},
+	updated() {
 		this.setBackgroundColor();
 	},
 	components: {
