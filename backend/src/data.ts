@@ -1,3 +1,6 @@
+import Joi, { number } from "joi";
+import branchIdExists from "./middleware/branchIdExists";
+
 /**
  * Enum representing the state of an order.
  * @enum {number}
@@ -26,6 +29,32 @@ export interface Order {
 }
 
 /**
+ * Joi schema for validating an order when creating.
+ * @type {Joi.ObjectSchema}
+ */
+export const CreateOrderSchema = Joi.object({
+	number: Joi.number().integer().optional(),
+	description: Joi.string().max(300).optional(),
+	state: Joi.valid(...Object.values(OrderState)).required(),
+	branchId: Joi.number()
+		.required()
+		.custom(branchIdExists, "Check, if branch with the id exists"),
+});
+
+/**
+ * Joi schema for validating an order when updating.
+ * @type {Joi.ObjectSchema}
+ */
+export const UpdateOrderSchema = Joi.object({
+	number: Joi.number().integer().optional(),
+	description: Joi.string().max(300).optional(),
+	state: Joi.valid(...Object.values(OrderState)).optional(),
+	branchId: Joi.number()
+		.optional()
+		.custom(branchIdExists, "Check, if branch with the id exists"),
+});
+
+/**
  * Interface representing a branch.
  * @interface
  */
@@ -37,51 +66,29 @@ export interface Branch {
 }
 
 /**
+ * Joi schema for validating a branch when creating.
+ * @type {Joi.ObjectSchema}
+ */
+export const CreateBranchSchema = Joi.object({
+	address: Joi.string().required().max(200),
+});
+
+/**
+ * Joi schema for validating a branch when updating.
+ * @type {Joi.ObjectSchema}
+ */
+export const UpdateBranchSchema = Joi.object({
+	address: Joi.string().optional().max(200),
+});
+
+/**
  * Array to store orders.
  * @type {Order[]}
  */
-export let orders: Order[] = [
-	{
-		id: 1,
-		number: 1,
-		description:
-			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
-		state: 0,
-		branchId: 1738770112482,
-	},
-	{
-		id: 2,
-		number: 2,
-		description:
-			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
-		state: 1,
-		branchId: 1738770112482,
-	},
-	{
-		id: 3,
-		number: 3,
-		description:
-			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
-		state: 2,
-		branchId: 1738770112482,
-	},
-	{
-		id: 4,
-		number: 4,
-		description:
-			"lorem ispum dolro sit ahmed lorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmedlorem ispum dolro sit ahmed",
-		state: 0,
-		branchId: 1738770112482,
-	},
-];
+export let orders: Order[] = [];
 
 /**
  * Array to store branches.
  * @type {Branch[]}
  */
-export let branches: Branch[] = [
-	{
-		id: 1738770112482,
-		address: "brno",
-	},
-];
+export let branches: Branch[] = [];

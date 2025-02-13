@@ -1,6 +1,13 @@
 import express from "express";
-import { Order, OrderState, orders } from "../data";
 import findById from "../middleware/findById";
+import validate from "../middleware/validator";
+import {
+	Order,
+	OrderState,
+	orders,
+	CreateOrderSchema,
+	UpdateOrderSchema,
+} from "../data";
 
 const router = express.Router();
 
@@ -49,28 +56,11 @@ router.get("/:id", (req, res) => {
  * - branchId: The ID of the branch associated with the order (required, must be a number).
  * Responds with a JSON object containing a message and the newly created order.
  */
-router.post("/", (req, res) => {
+router.post("/", validate(CreateOrderSchema), (req, res) => {
 	const id: number = Date.now();
-
-	if (req.body.number === undefined || req.body.number === null) {
-		res.status(400).json({ message: "Number is missing" });
-		return;
-	} else if (typeof req.body.number !== "number") {
-		res.status(400).json({ message: "Number is not a number" });
-		return;
-	}
 	const number: number = req.body.number;
-
-	const description: string = req.body.description
-		? req.body.description
-		: "";
-
+	const description: string = req.body.description || "";
 	const state: OrderState = OrderState.InProgress;
-
-	if (!req.body.branchId) {
-		res.status(400).json({ message: "Branch ID is missing" });
-		return;
-	}
 	const branchId: number = req.body.branchId;
 
 	const newOrder: Order = {
@@ -99,7 +89,7 @@ router.post("/", (req, res) => {
  * Responds with a JSON object containing a message and the updated order,
  * or an error message if the order is not found or the ID is invalid.
  */
-router.patch("/:id", (req, res) => {
+router.patch("/:id", validate(UpdateOrderSchema), (req, res) => {
 	try {
 		parseInt(req.params.id);
 	} catch {
@@ -133,6 +123,12 @@ router.patch("/:id", (req, res) => {
 	});
 });
 
+/**
+ * DELETE /order/:id
+ * Deletes an order by its ID.
+ * Responds with a JSON object containing a message indicating whether the order was successfully deleted,
+ * or an error message if the order is not found or the ID is invalid.
+ */
 router.delete("/:id", (req, res) => {
 	try {
 		parseInt(req.params.id);
