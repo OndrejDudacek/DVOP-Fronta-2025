@@ -52,7 +52,7 @@ router.get("/:id", (req, res) => {
 router.post("/", (req, res) => {
 	const id: number = Date.now();
 
-	if (!req.body.number) {
+	if (req.body.number === undefined || req.body.number === null) {
 		res.status(400).json({ message: "Number is missing" });
 		return;
 	} else if (typeof req.body.number !== "number") {

@@ -1,16 +1,16 @@
 @import "./reset.css";
 
 body {
-	width: 100vw;
-	height: 100vh;
-	padding: 1rem 2rem;
+	width: 100%;
 }
 
 header {
+	padding: 1rem 2rem;
 	width: 100%;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	align-items: center;
+	border-bottom: 1px solid black;
 }
 
 header > *:nth-child(1) {
@@ -52,18 +52,44 @@ input {
 main {
 	padding: 2rem 2rem;
 	width: 100%;
-	height: 100%;
 }
 
 ul {
 	width: 100%;
-	height: 100%;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
 	gap: 1rem;
 }
 
+li {
+	width: 100%;
+}
+
 .fetched {
 	background-color: rgba(0, 255, 0, 0.384);
+}
+
+footer {
+	width: 100%;
+	height: fit-content;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-top: 1px solid black;
+	background-color: white;
+}
+
+footer > article {
+	padding: 2rem 2rem;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	gap: 0.6rem;
+	flex-direction: column;
+	align-items: center;
+}
+
+footer > article:first-child {
+	border-right: 1px solid black;
 }

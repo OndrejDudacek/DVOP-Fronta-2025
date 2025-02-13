@@ -90,6 +90,8 @@ video,
 	background-color: transparent;
 	border: none;
 	outline: none;
+	color: inherit;
+	text-decoration: none;
 }
 /* HTML5 display-role reset for older browsers */
 article,

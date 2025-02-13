@@ -7,10 +7,7 @@
 			<input type="text" v-model="branchId" />
 			<Button class="fetch" @click="fetchData">Fetch Data 📥</Button>
 		</div>
-		<div>
-			<Button @click="">&plus; </Button>
-			<Button @click="">&plus; 🏢</Button>
-		</div>
+		<Button><a href="#createForms">+ ✉️ / 🏢</a></Button>
 	</header>
 
 	<main>
@@ -24,6 +21,35 @@
 			/>
 		</ul>
 	</main>
+
+	<footer id="createForms">
+		<article>
+			<input
+				type="number"
+				v-model="newOrder.number"
+				placeholder="Number"
+			/>
+			<input
+				type="text"
+				v-model="newOrder.description"
+				placeholder="Description"
+			/>
+			<select v-model="newOrder.state">
+				<option value="0" selected>InProgress</option>
+				<option value="1">ReadyForPickUp</option>
+				<option value="2">Completed</option>
+			</select>
+			<Button @click="createOrder">Create order ✉️</Button>
+		</article>
+		<article>
+			<input
+				type="text"
+				v-model="newBranch.address"
+				placeholder="Branch Address"
+			/>
+			<Button @click="createBranch">Create branch 🏢</Button>
+		</article>
+	</footer>
 </template>
 
 <script lang="ts">
@@ -44,6 +70,11 @@ export interface OrderDTO {
 	branchId: number;
 }
 
+interface BranchDTO {
+	id: number;
+	address: string;
+}
+
 export const apiUrl = "http://localhost:3000/api/v1/";
 
 export default {
@@ -53,6 +84,13 @@ export default {
 			branchId: "1738770112482",
 			orders: [] as OrderDTO[],
 			currentOrder: {} as OrderDTO,
+			newOrder: {
+				number: 0,
+				description: "",
+				state: OrderState.InProgress,
+				branchId: 0,
+			} as OrderDTO,
+			newBranch: {} as BranchDTO,
 		};
 	},
 	methods: {
@@ -111,8 +149,53 @@ export default {
 			}
 		},
 
-		async createOrder() {},
-		async createBranch() {},
+		async createOrder() {
+			this.newOrder.branchId = parseInt(this.branchId);
+			const { id, ...orderData } = this.newOrder;
+
+			if (orderData.number === undefined) {
+				alert("Order number is required.");
+				return;
+			}
+
+			try {
+				const res = await fetch(`${apiUrl}order/`, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(orderData),
+				});
+				if (!res.ok) throw new Error("Failed to create order");
+				await this.fetchData();
+				window.location.hash = "";
+				window.location.hash = "#createForms";
+			} catch (error) {
+				console.error("Error creating order:", error);
+			}
+		},
+
+		async createBranch() {
+			if (!this.newBranch.address) {
+				alert("Branch address is required.");
+				return;
+			}
+
+			try {
+				const res = await fetch(`${apiUrl}branch/`, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(this.newBranch),
+				});
+				if (!res.ok) throw new Error("Failed to create branch");
+				const newBranchId = (await res.json()).newBranch.id;
+				alert(`New branch created with id: ${newBranchId}`);
+			} catch (error) {
+				console.error("Error creating branch:", error);
+			}
+		},
 	},
 	components: {
 		Button,
