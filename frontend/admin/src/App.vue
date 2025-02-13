@@ -1,7 +1,7 @@
 <template>
 	<header>
 		<h1>
-			Brach: <u>{{ branchAddress }}</u>
+			Branch: <u>{{ branchAddress }}</u>
 		</h1>
 		<div>
 			<input type="text" v-model="branchId" />
@@ -81,9 +81,8 @@ export default {
 	data() {
 		return {
 			branchAddress: "",
-			branchId: "1738770112482",
+			branchId: "",
 			orders: [] as OrderDTO[],
-			currentOrder: {} as OrderDTO,
 			newOrder: {
 				number: 0,
 				description: "",
@@ -107,7 +106,6 @@ export default {
 				);
 				const dataOrders = (await resOrders.json()).orders;
 				if (!dataOrders) {
-					alert("No orders to load.");
 				}
 				this.orders = dataOrders;
 
@@ -197,6 +195,14 @@ export default {
 			}
 		},
 	},
+
+	mounted() {
+		this.fetchData();
+		setInterval(() => {
+			this.fetchData();
+		}, 5000);
+	},
+
 	components: {
 		Button,
 		Order,

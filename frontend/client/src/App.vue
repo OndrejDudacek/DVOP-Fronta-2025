@@ -1,47 +1,101 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+	<h1>
+		Branch: <u>{{ branchAddress }}</u>
+	</h1>
+	<div class="intervalProgressBarContainer">
+		<div class="intervalProgressBar"></div>
+	</div>
+	<ul>
+		<Order v-for="(order, i) in orders" :key="i" :order="order" />
+	</ul>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
+<script lang="ts">
+import Order from "./components/Order.vue";
+export enum OrderState {
+	InProgress,
+	ReadyForPickUp,
+	Completed,
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+export interface OrderDTO {
+	id: number;
+	number: number;
+	description?: string;
+	state: OrderState;
+	branchId: number;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+const apiUrl = "http://localhost:3000/api/v1/";
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+export default {
+	components: {
+		Order,
+	},
+	data() {
+		return {
+			branchAddress: "",
+			branchId: "",
+			orders: [] as OrderDTO[],
+		};
+	},
+	methods: {
+		getBranchIdFromUrl() {
+			const params = new URLSearchParams(window.location.search);
+			return params.get("branchId") || "";
+		},
+		async fetchData() {
+			this.branchId = this.getBranchIdFromUrl();
+			if (!this.branchId) {
+				alert("Branch ID is missing in the URL.");
+				return;
+			}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+			try {
+				const resBranch = await fetch(
+					`${apiUrl}branch/${this.branchId}`
+				);
+				const dataBranch = (await resBranch.json()).data;
+				this.branchAddress = dataBranch.address;
+
+				const resOrders = await fetch(
+					`${apiUrl}branch/${this.branchId}/order`
+				);
+				const dataOrders = (await resOrders.json()).orders;
+				if (!dataOrders) {
+				}
+				this.orders = dataOrders;
+
+				const fetchButton = document.querySelector("button.fetch");
+				fetchButton?.classList.add("fetched");
+				setTimeout(() => {
+					fetchButton?.classList.remove("fetched");
+				}, 1000);
+			} catch (error) {
+				console.log("Data couldn't be fetched:" + error);
+			}
+		},
+	},
+	mounted() {
+		this.fetchData();
+		setInterval(() => {
+			this.fetchData();
+			const progressBar: HTMLElement | null = document.querySelector(
+				".intervalProgressBar"
+			);
+			if (progressBar) {
+				const animation = progressBar.animate(
+					[{ width: "0%" }, { width: "100%" }],
+					{
+						duration: 5000,
+					}
+				);
+
+				animation.addEventListener("finish", () => {
+					progressBar.style.width = "0%";
+				});
+			}
+		}, 5000);
+	},
+};
+</script>
