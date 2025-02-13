@@ -5,12 +5,15 @@
 		</h1>
 		<div>
 			<input type="text" v-model="branchId" />
+			<!-- Button to fetch data from the API -->
 			<Button class="fetch" @click="fetchData">Fetch Data 📥</Button>
 		</div>
+		<!-- Link to navigate to the create forms section -->
 		<Button><a href="#createForms">+ ✉️ / 🏢</a></Button>
 	</header>
 
 	<main>
+		<!-- List of orders -->
 		<ul>
 			<Order
 				v-for="(order, i) in orders"
@@ -23,6 +26,7 @@
 	</main>
 
 	<footer id="createForms">
+		<!-- Form to create a new order -->
 		<article>
 			<input
 				type="number"
@@ -41,6 +45,7 @@
 			</select>
 			<Button @click="createOrder">Create order ✉️</Button>
 		</article>
+		<!-- Form to create a new branch -->
 		<article>
 			<input
 				type="text"
@@ -93,6 +98,7 @@ export default {
 		};
 	},
 	methods: {
+		// Fetch branch and order data from the API
 		async fetchData() {
 			try {
 				const resBranch = await fetch(
@@ -119,6 +125,7 @@ export default {
 			}
 		},
 
+		// Delete an order by its ID
 		async deleteOrder(id: number) {
 			try {
 				const res = await fetch(`${apiUrl}order/${id}`, {
@@ -131,6 +138,7 @@ export default {
 			}
 		},
 
+		// Edit an existing order
 		async editOrder(editOrder: OrderDTO) {
 			try {
 				const res = await fetch(`${apiUrl}order/${editOrder.id}`, {
@@ -143,10 +151,11 @@ export default {
 				if (!res.ok) throw new Error("Failed to update order");
 				this.fetchData();
 			} catch (error) {
-				console.error("Error deleting order:", error);
+				console.error("Error updating order:", error);
 			}
 		},
 
+		// Create a new order
 		async createOrder() {
 			this.newOrder.branchId = parseInt(this.branchId);
 			const { id, ...orderData } = this.newOrder;
@@ -173,6 +182,7 @@ export default {
 			}
 		},
 
+		// Create a new branch
 		async createBranch() {
 			if (!this.newBranch.address) {
 				alert("Branch address is required.");
@@ -197,6 +207,7 @@ export default {
 	},
 
 	mounted() {
+		// Fetch data when the component is mounted and set an interval to refresh the data every 5 seconds
 		this.fetchData();
 		setInterval(() => {
 			this.fetchData();

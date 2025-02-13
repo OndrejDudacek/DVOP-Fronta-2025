@@ -5,6 +5,7 @@
 	<div class="intervalProgressBarContainer">
 		<div class="intervalProgressBar"></div>
 	</div>
+	<!-- List of orders -->
 	<ul>
 		<Order v-for="(order, i) in orders" :key="i" :order="order" />
 	</ul>
@@ -40,10 +41,12 @@ export default {
 		};
 	},
 	methods: {
+		// Get branch ID from URL parameters
 		getBranchIdFromUrl() {
 			const params = new URLSearchParams(window.location.search);
 			return params.get("branchId") || "";
 		},
+		// Fetch branch and order data from the API
 		async fetchData() {
 			this.branchId = this.getBranchIdFromUrl();
 			if (!this.branchId) {
@@ -77,6 +80,7 @@ export default {
 		},
 	},
 	mounted() {
+		// Fetch data when the component is mounted and set an interval to refresh the data every 5 seconds
 		this.fetchData();
 		setInterval(() => {
 			this.fetchData();

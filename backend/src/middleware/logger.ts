@@ -1,7 +1,5 @@
 // wirte mi a logger middleware and document it
 import { Request, Response, NextFunction } from "express";
-import fs from "fs";
-import path from "path";
 
 /**
  * Logger Middleware
@@ -12,8 +10,21 @@ import path from "path";
  * @param next - Express next middleware function
  */
 const logger = (req: Request, res: Response, next: NextFunction) => {
-	const logEntry = `${new Date().toString()} - ${req.method} ${req.url}\n`;
-	console.log(logEntry.trim());
+	const date = new Date().toLocaleString();
+	const method = req.method;
+	const url = req.url;
+	const host = req.hostname;
+
+	// ANSI escape codes for styling
+	const reset = "\x1b[0m";
+	const bright = "\x1b[1m";
+	const dim = "\x1b[2m";
+	const fgGreen = "\x1b[32m";
+	const fgCyan = "\x1b[36m";
+
+	console.log(
+		`${fgGreen}${date}${reset}: ${bright}${fgCyan}${method} ${reset}${fgCyan}${url}${reset} from ${dim}${host}${reset}`
+	);
 
 	next();
 };

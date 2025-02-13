@@ -1,4 +1,5 @@
 <template>
+	<!-- Button component with a slot for custom content -->
 	<button>
 		<slot></slot>
 	</button>
